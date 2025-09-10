@@ -1,5 +1,7 @@
 ﻿using ECOmmerce.Core.ServiceContracts;
 using ECOmmerce.Core.Services;
+using ECOmmerce.Core.Validator;
+using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -20,6 +22,8 @@ public static class DependencyInjection
     {
         //Add services to the IOC container 
         service.AddTransient<IUsersService,UserServices>();
+        service.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
+        service.AddValidatorsFromAssemblyContaining<RegisterRequestValidator>();
         return service;
     }
 }

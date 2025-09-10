@@ -1,4 +1,5 @@
 ﻿using ECOmmerce.Core.RepositoryContracts;
+using ECommerceInfracture.DbContext;
 using ECommerceInfracture.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -19,6 +20,7 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(this IServiceCollection service) {
         //Add services to the IOC container 
         service.AddSingleton<IUsersRepository, UserRepository>();
+        service.AddTransient<DapperDbContext>();
         return service;
     }
 }

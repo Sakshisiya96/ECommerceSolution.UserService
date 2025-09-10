@@ -2,6 +2,7 @@ using ECommerce.API.Middlewares;
 using ECOmmerce.Core.Mappers;
 using ECommerceCore;
 using ECommerceInfracture;
+using FluentValidation.AspNetCore;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,7 @@ builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
 builder.Services.AddAutoMapper(typeof(ApplicationUserMappingProfile).Assembly);
+builder.Services.AddFluentValidationAutoValidation();
 //build the web application
 var app = builder.Build();
 
